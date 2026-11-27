@@ -1,0 +1,62 @@
+enum Direction {
+  INBOUND
+  OUTBOUND
+}
+
+enum DeliveryStatus {
+  RECEIVED
+  QUEUED
+  SENT
+  DELIVERED
+  FAILED
+  UNDELIVERED
+}
+
+type StatusChange {
+  status: DeliveryStatus!
+  occurredAt: String!
+}
+
+type SmsMessage {
+  id: ID!
+  providerMessageId: ID!
+  direction: Direction!
+  from: String!
+  to: String!
+  body: String
+  status: DeliveryStatus!
+  statusHistory: [StatusChange!]!
+  createdAt: String!
+}
+
+type SmsMessagePage {
+  items: [SmsMessage!]!
+  nextCursor: String
+}
+
+type DeadLetter {
+  eventId: ID!
+  type: String!
+  attempts: Int!
+  lastError: String!
+  failedAt: String!
+}
+
+type DeadLetterPage {
+  items: [DeadLetter!]!
+  nextCursor: String
+}
+
+type Query {
+  messages(phoneNumber: String, first: Int, after: String): SmsMessagePage!
+  message(id: ID!): SmsMessage
+  deadLetters(first: Int, after: String): DeadLetterPage!
+}
+
+type Mutation {
+  replayDeadLetter(eventId: ID!): Boolean!
+}
+
+type Subscription {
+  messageStatusChanged: SmsMessage!
+}

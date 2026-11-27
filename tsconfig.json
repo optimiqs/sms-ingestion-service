@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "libs/contracts" },
+    { "path": "libs/nats" },
+    { "path": "apps/server-a" },
+    { "path": "apps/server-b" },
+    { "path": "apps/provider-sim" }
+  ]
+}

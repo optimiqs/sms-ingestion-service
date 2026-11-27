@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ingest
+      POSTGRES_PASSWORD: ingest
+      POSTGRES_DB: ingest
+    ports:
+      - "5433:5432"
+
+  nats:
+    image: nats:2.11-alpine
+    command: ["-c", "/etc/nats/nats-server.conf"]
+    volumes:
+      - ./nats/nats-server.conf:/etc/nats/nats-server.conf:ro
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+
+  server-a:
+    build:
+      context: .
+      args:
+        APP: server-a
+    env_file: .env
+    depends_on:
+      - nats
+    ports:
+      - "3000:3000"
+
+  server-b:
+    build:
+      context: .
+      args:
+        APP: server-b
+    env_file: .env
+    depends_on:
+      - postgres
+      - nats
+
+  provider-sim:
+    build:
+      context: .
+      args:
+        APP: provider-sim
+    env_file: .env
+    profiles: ["sim"]
+    depends_on:
+      - server-a

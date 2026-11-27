@@ -1,0 +1,21 @@
+{
+  "info": {
+    "name": "SMS ingestion service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health",
+      "item": [
+        {
+          "name": "Health",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        }
+      ]
+    },
+    { "name": "2. GraphQL", "item": [] },
+    { "name": "3. Live", "item": [] },
+    { "name": "4. Dead letters and replay", "item": [] },
+    { "name": "5. Failures", "item": [] }
+  ]
+}
